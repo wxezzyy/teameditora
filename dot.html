@@ -1926,6 +1926,26 @@ nav#tabs button .lb,nav#tabs button.active .lb{display:inline!important;max-widt
 .dash3 .stk>.card:first-child{flex:1}.dash3 .stk>.card.dtl:last-child{flex:0 0 auto}
 .rp-day{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rp-day>div{flex:1 1 240px}.rp-day b{display:block;font-size:15px}.rp-day span{font-size:13px;color:var(--sub)}.rp-day button{min-height:42px;padding:0 18px!important}
 .dash3 .stk>.card.dtl:last-child{flex:0 0 auto}.dash3 .stk>.dalert{flex:1}
+
+/* ===== v35 ===== */
+@media (max-width:900px){:root[data-theme] header{background:var(--paper)!important}}
+.rx-r{grid-template-columns:minmax(0,1fr) 148px 40px!important}#app .rx-t{width:100%!important;height:42px!important;padding:0 14px!important;box-sizing:border-box;font-size:15px;font-weight:600}
+.rx-dt{display:inline-flex;align-items:center;gap:8px}#app .rx-dd{height:32px!important;padding:0 10px!important;font-size:12.5px;width:auto!important}
+.rx-h{font-family:var(--fd);font-size:14.5px;font-weight:600;margin:22px 0 10px;text-transform:none;letter-spacing:0}.rx-add{margin:18px 0 4px;display:flex;gap:8px;flex-wrap:wrap}.rx-add button{min-height:44px;padding:0 18px!important}
+.rx-more>summary{cursor:pointer;padding:14px 0;font-size:13.5px;font-weight:600;border-top:1px solid var(--line)}
+.rx-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rx-q label span{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}#app .rx-q input{width:100%!important;height:46px!important;padding:0 14px!important;box-sizing:border-box;font-size:16px}
+#app .card .enum.sm+.grid,#app .card .ed-ln+.grid{margin-top:18px}
+@media (max-width:640px){.rx-r{grid-template-columns:minmax(0,1fr) 40px!important}.rx-r .er-t{grid-column:1/-1!important}.rx-r.done .er-t{grid-column:1/-1!important}}
+#app .rx-t::placeholder{color:var(--sub)!important;opacity:1;font-weight:500}
+@media (max-width:640px){.rx-r.done{grid-template-columns:minmax(0,1fr) 72px 40px!important}.rx-r.done .er-t{grid-column:auto!important}.rx-r.done button.ghost{padding:0!important}}
+/* ===== v36 ===== */
+.s-bar{display:flex;align-items:center;gap:8px;margin-top:16px}.s-bar[hidden]{display:none}.s-bar span{flex:1;font-size:13px;color:var(--warn);font-weight:600}.s-bar button{min-height:44px;padding:0 20px!important}
+.s-ch{margin:0 0 18px;font-size:14.5px;line-height:1.5;color:var(--sub)}.s-ch p{margin:0 0 6px}.s-ch b{color:var(--ink)}.s-alt{display:block;width:100%;min-height:48px;margin-top:8px}
+.dtm em small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}.dtm em{text-align:right}.owed{margin-top:16px}.owed>summary{padding-bottom:14px}.card.dtoday .owed .fl-r em{color:var(--ink)}
+/* ===== v37 ===== */
+.rx-r.gv{grid-template-columns:minmax(0,1fr) 40px!important}.rx-r.gv .er-t{grid-column:auto!important}.er-l i{font-style:normal;font-size:12.5px;color:var(--sub);width:22px;font-variant-numeric:tabular-nums}.er-l b{overflow-wrap:anywhere}
+.dn-a label{display:block;text-align:left;margin-bottom:12px}.dn-a label span{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}.dn-a label input{width:100%;box-sizing:border-box;margin:0;font-size:16px;text-align:left}
+.dtoday .owed+.dt-go,.edv .dt-go{margin-top:16px}
 </style>
 </head>
 <body>
@@ -2394,7 +2414,7 @@ function buildAccounts(){
 function weekStart(k){ const d=new Date(k+'T00:00:00'); d.setDate(d.getDate()-(d.getDay()+6)%7); return dateKey(d.getFullYear(),d.getMonth(),d.getDate()); }
 function carryIn(ed,k){ if(ed.period!=='week') return 0; const first=Object.keys(data.pipe[ed.id]||{}).filter(x=>slotsOf(ed,x).some(s=>s.recv)).sort()[0]; if(!first||k<=first) return 0;
   let c=0; for(let w=first; w<k; w=addDays(w,7)){ const got=slotsOf(ed,w).filter(s=>s.recv).length; c=Math.max(0,curCfg().masoodWeekly+c-got); } return c; }
-const quota=(ed,k)=>curCfg()[ed.period==='week'?'masoodWeekly':'daudDaily']+(k?carryIn(ed,k):0);
+let quota=(ed,k)=>curCfg()[ed.period==='week'?'masoodWeekly':'daudDaily']+(k?carryIn(ed,k):0);
 const pkey=ed=>{ const o=edOff[ed.id]||0; return ed.period==='week'?addDays(weekStart(todayKey()),7*o):addDays(todayKey(),o); };
 const slotsOf=(ed,k)=>(data.pipe[ed.id]||{})[k]||[];
 function slots(ed,k){ const P=data.pipe[ed.id]=data.pipe[ed.id]||{}, a=P[k]=P[k]||[]; while(a.length<quota(ed,k)) a.push({recv:null,title:'',status:'',done:null}); return a; }
@@ -2835,7 +2855,7 @@ const _ra2=renderAnalytics; renderAnalytics=function(){ _ra2(); if(!adminMode) r
 const _rm2=renderManager; renderManager=function(){ _rm2(); if(!adminMode) return;
   const app=document.getElementById('app'), G={reels:[],post:[],msg:[],reset:[]};
   [...app.children].forEach(c=>{ const h=(c.querySelector('h1,h2')||{}).textContent||'';
-    G[c.id==='shSeg'||/^Message|Today's focus/.test(h)?'msg':c.querySelector('[data-act]')?'reels':/Posting accounts|Editor quotas/.test(h)?'post':'reset'].push(c); });
+    G[c.id==='shSeg'||/^Message|Today's focus/.test(h)?'msg':c.querySelector('[data-act]')?'reels':/Posting accounts|Editor targets/.test(h)?'post':'reset'].push(c); });
   paneUp('mgPane',[['reels','Reels'],['post','Posting'],['msg','Messages'],['reset','Reset']],mgPane,G,v=>mgPane=v); };
 
 // ---------- v11: monthly details entry (only in report window) ----------
@@ -2851,7 +2871,7 @@ function monthEntryCard(){ const c=cycleInfo(); if(!c||!c.isReportDay) return ''
 const ls12={get:(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }, set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }};
 const hm=ts=>{ const d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinutes()); };
 const tsAt=(k,t)=>new Date(k+'T'+t+':00').getTime();
-const shiftCfg=()=>({in:'10:00',out:'20:00',...(curCfg().shift||{})});
+const shiftCfg=k=>{ const c=curCfg(), V=c.shv||{}, d=k||todayKey(), v=Object.keys(V).filter(x=>x<=d).sort().pop(); return {in:'10:00',out:'20:00',...(c.shift||{}),...(v?V[v]:{})}; };
 const xLabel=x=>(x.kind==='carousel'?'Extra carousel':'Extra reel')+(x.note?' · '+x.note:'');
 const ICON_BELL=mkSvg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>');
 const fmt12=t=>{ const [h,m]=t.split(':').map(Number); return new Date(2000,0,1,h,m).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); };
@@ -2991,7 +3011,7 @@ function pageHead(){ const app=document.getElementById('app'); if(!app||app.quer
   let title=PT[activeTab]||'', sub=date, right='';
   if(activeTab==='dashboard'){ title=me?g+', '+me.name:'Live overview'; sub=me?date+' · '+ROLE_LABEL[me.role]:esc(CLIENT_NAME)+' · content activity · '+date; }
   if(me&&me.role==='poster'&&(activeTab==='dashboard'||activeTab==='sheet')){ const s=shiftCfg(); sub=date+' · Shift '+fmt12(s.in)+' – '+fmt12(s.out); }
-  if(activeTab==='sheet'&&me&&/^editor/.test(me.role)) sub='Your reels, turnaround and history';
+  if(activeTab==='sheet'&&me&&/^editor/.test(me.role)) sub='Your reels and monthly report';
   if(activeTab==='calendar') sub=adminMode?'Plan shoots, ideas and deadlines':'The team plan for the month';
   if(adminMode&&activeTab==='dashboard') right='<button class="pill" id="phRep">Monthly report</button>';
   app.insertAdjacentHTML('afterbegin',`<div class="pagehead"><div><h1 class="pt">${title}</h1><p>${sub}</p></div>${right?'<div class="phr">'+right+'</div>':''}</div>`);
@@ -3389,7 +3409,7 @@ document.addEventListener('change',e=>{ if(e.target.id==='anMon'){ anYm=e.target
 SECTIONS.push(...['msgs','alog'].filter(k=>!SECTIONS.includes(k)));
 mgPane='reports';
 let repKind='week', repOff=0, accSel=null, accDays=7;
-const wMs=(d,k)=>{ const tk=todayKey(), e=tsAt(k,shiftCfg().out); return (d.sessions||[]).reduce((a,s)=>a+Math.max(0,(s.out||(k<tk?Math.max(s.in,e):Date.now()))-s.in),0); };
+const wMs=(d,k)=>{ const tk=todayKey(), e=tsAt(k,shiftCfg(k).out); return (d.sessions||[]).reduce((a,s)=>a+Math.max(0,(s.out||(k<tk?Math.max(s.in,e):Date.now()))-s.in),0); };
 const POSTER_ID=Object.keys(USERS).find(k=>USERS[k].role==='poster');
 const ICON_LOCK=mkSvg('<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
 const fmtH=ms=>{ const m=Math.round(ms/6e4); return Math.floor(m/60)+'h '+pad(m%60)+'m'; };
@@ -3511,7 +3531,7 @@ function logHtml(){ const tk=todayKey(), d=dayOrEmpty(tk), on=isOn(d), sh=shiftC
   const openS=(d.sessions||[]).find(s=>!s.out), lastOut=(d.sessions||[]).filter(s=>s.out).map(s=>s.out).sort().pop();
   const now=on?`On shift since ${fmtTime(openS.in)}`:lastOut?`Signed out at ${fmtTime(lastOut)}`:'Not signed in today';
   const rows=[]; for(let i=0;i<30;i++){ const k=addDays(tk,-i), x=dayOrEmpty(k), ss=x.sessions||[]; if(!ss.length&&!(ft&&k>=ft)) continue;
-    const late=ss.length&&Math.min(...ss.map(s=>s.in))>tsAt(k,sh.in)+15*6e4, lm=late?Math.round((Math.min(...ss.map(s=>s.in))-tsAt(k,sh.in))/6e4):0, open=k<tk&&ss.some(s=>!s.out), auto=ss.some(s=>s.auto), posted=doneCount(x)+(x.extra||[]).length;
+    const late=ss.length&&Math.min(...ss.map(s=>s.in))>tsAt(k,shiftCfg(k).in)+15*6e4, lm=late?Math.round((Math.min(...ss.map(s=>s.in))-tsAt(k,shiftCfg(k).in))/6e4):0, open=k<tk&&ss.some(s=>!s.out), auto=ss.some(s=>s.auto), posted=doneCount(x)+(x.extra||[]).length;
     const fl=[!ss.length&&k<tk?'<span class="flg open">no sign-in</span>':'',late?`<span class="flg late">late ${lm>=60?Math.floor(lm/60)+'h ':''}${lm%60}m</span>`:'',open?'<span class="flg open">no sign-out</span>':'',auto?'<span class="flg auto">auto-closed</span>':'',ss.some(s=>s.fixed)?'<span class="flg auto">fixed by manager</span>':'',ss.length&&!late&&!open&&!auto?'<span class="flg ok">on time</span>':''].join('');
     rows.push(`<tr><td>${k===tk?'Today':fmtLong(k)}</td><td data-l="Sign in">${ss.map(s=>fmtTime(s.in)).join('<br>')||'—'}</td><td data-l="Sign out">${ss.map(s=>s.out?fmtTime(s.out):k===tk?'<b class="okc">on shift</b>':'—').join('<br>')||'—'}</td><td data-l="Hours"><b ${k===tk&&on?`data-timer="${k}"`:''}>${k===tk&&on?fmtDur(workedMs(x)):ss.length?fmtH(wMs(x,k)):'—'}</b></td><td data-l="Posts">${posted}/${ALL_TASKS.length}</td><td data-l="Status">${fl}${open?` <button class="lnk" data-fix="${k}">Close at ${fmt12(sh.out)}</button>`:''}</td></tr>`); }
   const E=zEvents(14).filter(e=>e.c!=='post'), grp={}; E.forEach(e=>{ const k=new Date(e.t); const kk=dateKey(k.getFullYear(),k.getMonth(),k.getDate()); (grp[kk]=grp[kk]||[]).push(e); });
@@ -3539,7 +3559,7 @@ document.addEventListener('click',e=>{ let b;
   if(b=e.target.closest('[data-go]')){ mgPane=b.dataset.go; render(); scrollTo({top:0}); return; }
   if(b=e.target.closest('.acch')){ accSel=b.dataset.acc; rerenderKeep(); return; }
   if(e.target.closest('#accMore')){ accDays=accDays===7?30:7; rerenderKeep(); return; }
-  if(b=e.target.closest('[data-fix]')){ const k=b.dataset.fix, d=getDay(k), end=tsAt(k,shiftCfg().out); d.sessions.forEach(s=>{ if(!s.out){ s.out=Math.max(s.in+6e4,end); s.fixed=1; } }); save(); toast('Shift closed',`${fmtLong(k)} closed at ${fmt12(shiftCfg().out)}`); rerenderKeep(); return; } });
+  if(b=e.target.closest('[data-fix]')){ const k=b.dataset.fix, d=getDay(k), end=tsAt(k,shiftCfg(k).out); d.sessions.forEach(s=>{ if(!s.out){ s.out=Math.max(s.in+6e4,end); s.fixed=1; } }); save(); toast('Shift closed',`${fmtLong(k)} closed at ${fmt12(shiftCfg().out)}`); rerenderKeep(); return; } });
 setInterval(()=>{ if(document.hidden||activeTab!=='manager'||!['reports','accounts','log'].includes(mgPane)) return; if(document.querySelector('#reportOv,.menu.open,#lgOv')) return;
   const a=document.activeElement; if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)) return; rerenderKeep(); },30000);
 
@@ -3557,7 +3577,7 @@ document.addEventListener('click',e=>{ const n=e.target.closest('.ni'); if(!n||n
 // ---- Zahra: access only while signed in to her shift
 const GATED=['sheet','calendar'];
 const posterOff=()=>!!me&&me.role==='poster'&&!isOn(dayOrEmpty(todayKey()));
-function closeStale(){ const tk=todayKey(), sh=shiftCfg(); Object.keys(data.poster).filter(k=>k<tk).forEach(k=>{ const d=data.poster[k]; (d.sessions||[]).forEach(s=>{ if(!s.out){ s.out=Math.max(s.in+6e4,tsAt(k,sh.out)); s.auto=1; } }); }); }
+function closeStale(){ const tk=todayKey(), sh=shiftCfg(); Object.keys(data.poster).filter(k=>k<tk).forEach(k=>{ const d=data.poster[k]; (d.sessions||[]).forEach(s=>{ if(!s.out){ s.out=Math.max(s.in+6e4,tsAt(k,shiftCfg(k).out)); s.auto=1; } }); }); }
 function signIn19(){ closeStale(); const d=getDay(todayKey()); if(!isOn(d)) d.sessions.push({in:Date.now(),out:null}); save(); toast('Signed in','Your shift has started. Your Sheet is unlocked.'); render(); }
 function signOut19(){ const d=getDay(todayKey()); d.sessions.forEach(s=>{ if(!s.out) s.out=Date.now(); }); save(); toast('Signed out','Your Sheet stays locked until you sign in again.'); render(); }
 document.addEventListener('click',e=>{ if(e.target.closest('#dIn')) closeStale(); },true);
@@ -4300,7 +4320,7 @@ function reportsPage(){ if(!rg.k) rg.k='day'; const P=rgPeriod(), S=periodStats(
   const top=`<div class="card tile-red fold"><div class="ek"><span class="bdg">${SK_I.chart}</span><span>${P.title}</span><span class="ekr">${rg.acc==='all'?plu(S.acc.filter(o=>o.n).length,'account'):dn(accById(rg.acc).handle)}</span></div><div class="dt-row"><div class="enum">${roll(S.total)}<span class="of">${S.total===1?'post':'posts'}</span></div>${qn!=null&&P.kind!=='custom'?`<div class="dt-pct"><b>${qn}</b><span>${one?'the day before':S.ended||P.kind==='last'?'the period before':'by this point last '+P.kind}</span></div>`:''}</div><div class="grid kpi3" style="margin-top:18px">${st19('Reels',S.reels)}${st19('Carousels',S.car)}${one?st19('First post',L.some(p=>p.at)?fmtTime(Math.min(...L.filter(p=>p.at).map(p=>p.at))):'—'):st19('Posting days',S.pdays+'<small> of '+S.days.length+'</small>')}</div>${S.late0?`<p class="fl-sp" style="margin-top:14px">Tracking started on ${fmtLong(S.late0)}, so earlier days are not counted.</p>`:''}</div>`;
   const body=!L.length?`<div class="card"><p class="muted" style="margin:0">No posts were added for these dates.</p>${isPoster()&&one?`<button class="pill fl-ab" data-od="${P.start}">Add posts</button>`:''}</div>${one?noteOf(P.start)?`<div class="card">${ek('Note')}${noteLine(P.start)}</div>`:'':''}`:adminMode?mgrBody(P,S,B,one):`${one?'':`<div class="card">${ek('Posts over time',B.u)}${lineChart(B.B)}</div>`}
     <div class="rx-2"><div class="card">${ek(rg.acc==='all'?'By platform':'By type')}${donut(rg.acc==='all'?platParts(L):kinds,num0(S.total),'posts')}</div><div class="card">${ek(rg.acc==='all'?'By account':'Account')}${accRows(S)}</div></div>`;
-  return bar+top+body+meBlock(P,false)+(L.length&&!adminMode?one?`<div class="card">${ek('Posts')}${postRows(L,isPoster())}</div>`:dtl('posts','Every post',plu(L.length,'post'),dOpen.posts?postRows(L,isPoster()):'<p class="muted">Loading…</p>'):'')+(adminMode?dtl('hours',POSTER_NAME+'\'s hours',plu(S.att.days,'day')+' worked · '+fmtH(S.att.ms),logHtml(),'nest')+dtl('eds','Editors',S.ed.reduce((x,o)=>x+o.del,0)+' delivered',S.ed.map(x=>`<div class="fl-r sm"><div><b>${esc(x.ed.name)}</b><span>${x.ed.period==='week'?'Weekly':'Daily'}</span></div><em>${x.prov} provided<small>${x.del} delivered${x.late?', '+x.late+' late':''}</small></em></div>`).join('')):''); }
+  return bar+top+body+meBlock(P,false)+(L.length&&!adminMode?one?`<div class="card">${ek('Posts')}${postRows(L,isPoster())}</div>`:dtl('posts','Every post',plu(L.length,'post'),dOpen.posts?postRows(L,isPoster()):'<p class="muted">Loading…</p>'):'')+(adminMode?dtl('hours',POSTER_NAME+'\'s hours',plu(S.att.days,'day')+' worked · '+fmtH(S.att.ms),logHtml(),'nest')+dtl('eds','Editors',S.ed.reduce((x,o)=>x+o.del,0)+' delivered',S.ed.map(x=>`<div class="fl-r sm"><div><b>${esc(x.ed.name)}</b><span>Editor</span></div><em>${plu(x.del,'reel')} delivered<small>${P.kind==='month'&&tgtOf(x.ed,P.ym)?`${Math.max(0,tgtOf(x.ed,P.ym)-x.del)} pending of ${tgtOf(x.ed,P.ym)}`:x.prov+' given'}${x.late?', '+x.late+' late':''}</small></em></div>`).join('')):''); }
 document.addEventListener('toggle',e=>{ const d=e.target; if(d.dataset&&d.dataset.dt==='posts'&&d.open&&/Loading/.test(d.textContent)) d.querySelector('div').innerHTML=postRows(postsIn(rgPeriod()),isPoster()); },true);
 renderReportsTab=function(){ document.getElementById('app').innerHTML=reportsPage(); startTick(); };
 const _render31=render;
@@ -4427,6 +4447,115 @@ function mgrBody(P,S,B,one){ if(one) return `<div class="card rp-day"><div><b>Ne
   const V={}; meRange(P).H.forEach(m=>m.A.forEach(o=>{ const x=V[o.a.id]=V[o.a.id]||{v:0,g:0,ag:false}; x.v+=(o.v||0)+(o.fb||0); if(o.gain!=null){ x.g+=o.gain; x.ag=true; } })); const mx=Math.max(1,...S.acc.map(o=>o.n));
   return trend+`<div class="rx-2 rx-w"><div class="card">${ek('By platform')}${donut(platParts(S.L),num0(S.total),'posts')}</div><div class="card">${ek('By account')}${S.acc.slice().sort((x,y)=>y.n-x.n).map(o=>{ const v=V[o.a.id]; return `<div class="fl-ar"><div class="fl-r">${logo(o.a.pid)}<div><b>${dn(o.a.handle)}</b><span>${plu(o.r.p,'reel')} · ${plu(o.c.p,'carousel')}${v&&v.v?` · ${fmtN(v.v)} views`:''}${v&&v.ag?` · ${sgn(v.g)} followers`:''}</span></div><em class="big">${o.n}</em></div>${ln(o.n/mx,true)}</div>`; }).join('')}</div></div>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-calgo]'); if(!b) return; const d=b.dataset.calgo, t=todayKey(); calDay=d; calOff=(+d.slice(0,4)-+t.slice(0,4))*12+(+d.slice(5,7)-+t.slice(5,7)); activeTab='dashboard'; render(); const x=document.getElementById('calDet'); if(x) x.scrollIntoView({block:'center'}); });
+
+// ===== v35: editors are counted by calendar month. No weekly or daily quota, no backlog added to a target =====
+EDITORS.forEach(e=>{ e.period='month'; });
+let edTarget=ed=>+(curCfg()[ed.id==='editor1'?'masoodMonthly':'daudMonthly'])||0; const tsYm=t=>{ const d=new Date(t); return ymOf(d.getFullYear(),d.getMonth()); };
+quota=(ed)=>edTarget(ed); carryIn=()=>0; slots=(ed,k)=>slotsOf(ed,k);
+function edReels(ed){ const P=data.pipe[ed.id]||{}, R=[]; Object.keys(P).forEach(k=>(P[k]||[]).forEach((s,i)=>{ if(s&&s.recv) R.push({k,i,s}); })); return R; }
+function edMonth(ed,ym){ const R=edReels(ed), D=R.filter(x=>x.s.done&&tsYm(x.s.done)===ym).sort((a,b)=>b.s.done-a.s.done); return {given:R.filter(x=>tsYm(x.s.recv)===ym).length,D,open:R.filter(x=>!x.s.done).sort((a,b)=>a.s.recv-b.s.recv),t:edTarget(ed)}; }
+const ymShift=o=>{ const d=new Date(); const x=new Date(d.getFullYear(),d.getMonth()+o,1); return ymOf(x.getFullYear(),x.getMonth()); }, ymNow=()=>ymShift(0), dayTxt=t=>fmtD(dayOfTs(t));
+function rxRow(ed,x,mgr){ const s=x.s, id=`data-re="${ed.id}" data-k="${x.k}" data-i="${x.i}"`; return `<div class="er rx-r ${s.done?'done':''}"><div class="er-t"><input type="text" class="rx-t" ${id} value="${esc(s.title||'')}" placeholder="Reel name (optional)" aria-label="Reel name"><span>${s.done?(mgr?`<label class="rx-dt">Delivered <input type="date" class="rx-dd" ${id} value="${dayOfTs(s.done)}" max="${todayKey()}" aria-label="Delivered on"></label>`:'Delivered '+dayTxt(s.done)):'Given '+dayTxt(s.recv)}</span></div><button class="${s.done?'ghost':'pill'}" data-rx="${s.done?'undo':'done'}" ${id}>${s.done?'Undo':'Mark delivered'}</button><button class="fl-x" data-rx="del" ${id} aria-label="Remove this reel">&times;</button></div>`; }
+const rxFold=(id,ed,L,mgr)=>L.length>4?L.slice(0,3).map(x=>rxRow(ed,x,mgr)).join('')+`<details class="rx-more" data-dt="${id}" ${dOpen[id]?'open':''}><summary>${plu(L.length-3,'more reel')}</summary>${L.slice(3).map(x=>rxRow(ed,x,mgr)).join('')}</details>`:L.map(x=>rxRow(ed,x,mgr)).join('');
+let edBig=M=>`<div class="enum sm">${roll(M.D.length)}<span class="of">${M.t?'of '+M.t+' delivered':M.D.length===1?'reel delivered':'reels delivered'}</span></div>${M.t?`<div class="ed-ln">${ln(Math.min(1,M.D.length/M.t))}</div>`:''}`;
+const edAdd=(ed,mgr)=>`<div class="btn-row rx-add"><button class="pill" data-ra="open" data-re="${ed.id}">${mgr?'+ Give a reel':'+ Add a reel'}</button><button class="ghost" data-ra="done" data-re="${ed.id}">+ Delivered reel</button></div>`;
+
+// manager → Reels: one card per editor, by month
+mgrCard=function(ed){ const o=edOff[ed.id]||0, ym=ymShift(o), M=edMonth(ed,ym); return `<div class="card"><div class="cd-t"><div><b>${esc(ed.name)}</b><span>${monName(ym)}</span></div><div><button class="ghost" data-act="nav" data-rm2="-1" data-re="${ed.id}" aria-label="Previous month">‹</button><button class="ghost" data-rm2="1" data-re="${ed.id}" aria-label="Next month" ${o>=0?'disabled':''}>›</button></div></div>${edBig(M)}<div class="grid kpi3">${st19('Given',M.given)}${st19('Delivered',M.D.length)}${st19('With him now',M.open.length)}</div>${o===0?edAdd(ed,true):''}${M.open.length?`<h3 class="rx-h">With ${esc(ed.name)} now</h3>${rxFold('o'+ed.id,ed,M.open,true)}`:''}${M.D.length?`<h3 class="rx-h">Delivered in ${monName(ym).split(' ')[0]}</h3>${rxFold('d'+ed.id,ed,M.D,true)}`:''}</div>`; };
+dutiesCard=function(){ const c=curCfg(), f=(k,n)=>`<label><span>${n} per month</span><input type="number" min="0" max="999" inputmode="numeric" data-mq="${k}" value="${+c[k]||''}" placeholder="No target"></label>`; return `<div class="card"><h1>Editor targets</h1><p class="muted fl-hint">Optional. Leave empty to only count how many reels are delivered in the month.</p><div class="rx-q">${f('masoodMonthly','Masood')}${f('daudMonthly','Daud')}</div></div>`; };
+dTeamCard=function(){ const tk=todayKey(), d=dayOrEmpty(tk), on=isOn(d), ms=workedMs(d), row=(nm,role,st,cls,val)=>`<div class="dtm"><div><b>${esc(nm)}</b><span>${role}</span></div><em class="${cls}">${st}</em><strong>${val}</strong></div>`, mn=monName(ymNow()).split(' ')[0];
+  return `<div class="card dteam">${ek('Team')}${row(POSTER_NAME,'Poster · today',on?'<i class="lv"></i>on shift':(d.sessions||[]).length?'signed out':'not signed in',on?'okc':'',on?`<span data-timer="${tk}">${fmtDur(ms)}</span>`:ms?fmtH(ms):'—')}${EDITORS.map(e=>{ const M=edMonth(e,ymNow()); return row(e.name,'Editor · '+mn,M.open.length?M.open.length+' editing':'','',M.t?`${M.D.length}/${M.t}`:plu(M.D.length,'reel')); }).join('')}</div>`; };
+
+// editors' own screens
+edTop=function(ed){ const M=edMonth(ed,ymNow()); return `<div class="card dtoday">${ek(monName(ymNow()))}${edBig(M)}<div class="grid kpi3">${st19('Given',M.given)}${st19('Delivered',M.D.length)}${st19('With you',M.open.length)}</div></div>`; };
+edLists=function(ed){ const M=edMonth(ed,ymNow()); return `<div class="card">${ek('With you now',String(M.open.length))}${rxFold('eo',ed,M.open,false)||'<p class="muted" style="margin:0">Nothing pending. New reels show up here.</p>'}${edAdd(ed,false)}</div>${M.D.length?`<div class="card">${ek('Delivered in '+monName(ymNow()).split(' ')[0],String(M.D.length))}${rxFold('ed',ed,M.D,false)}</div>`:''}`; };
+edHistory=function(ed){ const B=[0,-1,-2,-3,-4,-5].map(o=>({ym:ymShift(o),M:edMonth(ed,ymShift(o))})).filter(x=>x.M.D.length||x.M.given); return B.map(({ym,M})=>`<div class="card">${ek(monName(ym),plu(M.D.length,'reel')+' delivered')}${M.D.map((x,i)=>`<div class="fl-r sm"><div><b>${esc(x.s.title||'Reel '+(M.D.length-i))}</b></div><em><s>${dayTxt(x.s.done)}</s></em></div>`).join('')||'<p class="muted" style="margin:0">None delivered yet.</p>'}</div>`).join('')||'<div class="card"><p class="muted" style="margin:0">Nothing here yet.</p></div>'; };
+
+const reelOf=b=>((data.pipe[b.dataset.re]||{})[b.dataset.k]||[])[+b.dataset.i], mayReel=id=>adminMode||(me&&me.role===id);
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-rx],[data-ra],[data-rm2]'); if(!b||!mayReel(b.dataset.re)) return; const id=b.dataset.re;
+  if(b.dataset.rm2){ edOff[id]=Math.min(0,(edOff[id]||0)+ +b.dataset.rm2); rerenderKeep(); return; }
+  if(b.dataset.ra){ const P=data.pipe[id]=data.pipe[id]||{}, k=todayKey(), a=P[k]=P[k]||[], t=Date.now(), n={recv:t,title:'',status:b.dataset.ra==='done'?'':'Editing',done:b.dataset.ra==='done'?t:null}, j=a.findIndex(s=>!s||!s.recv); if(j<0) a.push(n); else a[j]=n; save(); rerenderKeep(); toast(b.dataset.ra==='done'?'Delivered reel added':'Reel added','You can type its name in the list.'); return; }
+  const s=reelOf(b); if(!s) return; const x=b.dataset.rx;
+  if(x==='del'){ askBox('Remove this reel?',(s.title||'This reel')+' will no longer be counted.','Yes, remove',()=>{ Object.assign(s,{recv:null,done:null,title:'',status:''}); save(); rerenderKeep(); }); return; }
+  s.done=x==='done'?Date.now():null; save(); rerenderKeep(); if(s.done) toast('Delivered',s.title||'Reel'); });
+document.addEventListener('change',e=>{ const t=e.target; if(t.matches('[data-mq]')){ if(!adminMode) return; cfgW()[t.dataset.mq]=Math.max(0,Math.min(999,Math.round(+t.value)||0)); save(); toast('Saved',+t.value?'Target updated.':'No target. Only the total is counted.'); return; }
+  if(!t.matches('.rx-t,.rx-dd')||!mayReel(t.dataset.re)) return; const s=reelOf(t); if(!s) return;
+  if(t.matches('.rx-t')) s.title=t.value.trim(); else { if(!t.value||t.value>todayKey()){ t.value=dayOfTs(s.done); return; } s.done=tsAt(t.value,hm(s.done)); if(s.recv>s.done) s.recv=s.done; } save(); if(t.matches('.rx-dd')){ t.blur(); setTimeout(rerenderKeep,0); } });
+const _ps35=periodStats; periodStats=function(P){ const S=_ps35(P), inR=t=>{ if(!t) return false; const k=dayOfTs(t); return k>=P.start&&k<=P.end; }; S.ed=EDITORS.map(ed=>{ const R=edReels(ed); return {ed,prov:R.filter(x=>inR(x.s.recv)).length,del:R.filter(x=>inR(x.s.done)).length,late:0}; }); return S; };
+const _dr35=doReset; doReset=function(w){ const ed=EDITORS.find(e=>e.id===w); if(!ed) return _dr35(w); const ym=ymNow(), n=edReels(ed).filter(x=>tsYm(x.s.done||x.s.recv)===ym); askBox(`Clear ${ed.name}'s ${monName(ym)}?`,`${plu(n.length,'reel')} will be removed. This cannot be undone.`,'Yes, clear',()=>{ n.forEach(x=>Object.assign(x.s,{recv:null,done:null,title:'',status:''})); save(); render(); }); };
+const _rc35=resetCard; resetCard=function(){ return _rc35().replace('Masood, this week','Masood, this month').replace('Daud, today','Daud, this month'); };
+
+// ===== v36: pending reels, settings that save only after a confirmation, and KPIs that never rewrite the past =====
+const EDK=ed=>ed.id==='editor1'?'masoodMonthly':'daudMonthly', monOf=ym=>monName(ym).split(' ')[0];
+// target of one month: the newest KPI that had started by then. Months before the first monthly KPI use the old weekly / daily one
+function tgtOf(ed,ym){ const c=curCfg(), H=(c.tgt||{})[ed.id]||{}, k=Object.keys(H).filter(x=>x<=ym).sort().pop(); if(k) return +H[k]||0; if(+c[EDK(ed)]&&ym>='2026-12') return +c[EDK(ed)];
+  const f=edReels(ed).map(x=>tsYm(x.s.recv)).sort()[0]||ymNow(); if(ym<f) return 0; const y=+ym.slice(0,4), m=+ym.slice(5,7), n=new Date(y,m,0).getDate(); if(ed.id!=='editor1') return (+c.daudDaily||0)*n; let w=0; for(let d=1;d<=n;d++) if(new Date(y,m-1,d).getDay()===1) w++; return (+c.masoodWeekly||0)*w; }
+edTarget=(ed,ym)=>tgtOf(ed,ym||ymNow());
+edMonth=function(ed,ym){ const R=edReels(ed), D=R.filter(x=>x.s.done&&tsYm(x.s.done)===ym).sort((a,b)=>b.s.done-a.s.done), t=tgtOf(ed,ym), open=R.filter(x=>!x.s.done).sort((a,b)=>a.s.recv-b.s.recv); return {given:R.filter(x=>tsYm(x.s.recv)===ym).length,D,open,t,pend:t?Math.max(0,t-D.length):0}; };
+// what is still owed from months before ym. Extra reels in a later month pay off the oldest month first
+function edOwed(ed,ym){ const R=edReels(ed), f=[...R.map(x=>tsYm(x.s.done||x.s.recv)),...R.map(x=>tsYm(x.s.recv)),...Object.keys((curCfg().tgt||{})[ed.id]||{})].sort()[0], Q=[]; if(!f) return {n:0,L:[]}; let y=+f.slice(0,4), m=+f.slice(5,7)-1;
+  for(let i=0;i<120;i++,m++){ const d=new Date(y,m,1), k=ymOf(d.getFullYear(),d.getMonth()); if(k>ym) break; const M=edMonth(ed,k); if(!M.t) continue; const got=M.D.length; if(k<ym&&got<M.t) Q.push({ym:k,t:M.t,got,left:M.t-got}); let ex=got-M.t; for(const q of Q){ if(ex<=0) break; const p=Math.min(ex,q.left); q.left-=p; ex-=p; } }
+  const L=Q.filter(q=>q.left>0); return {n:L.reduce((x,q)=>x+q.left,0),L}; }
+const owedBox=(id,O)=>O.n?`<details class="rx-more owed" data-dt="${id}" ${dOpen[id]?'open':''}><summary>${plu(O.n,'reel')} pending from earlier months</summary>${O.L.slice().reverse().map(q=>`<div class="fl-r sm"><div><b>${monName(q.ym)}</b><span>${q.got} of ${q.t} delivered</span></div><em>${q.left} pending</em></div>`).join('')}<p class="muted fl-hint" style="margin:10px 0 0!important">Delivered but not entered? Add it with “+ Delivered reel” and set its date to that month.</p></details>`:'';
+edBig=M=>`<div class="enum sm">${roll(M.D.length)}<span class="of">${M.t?'of '+M.t+' delivered':M.D.length===1?'reel delivered':'reels delivered'}</span></div>${M.t?`<div class="ed-ln">${ln(Math.min(1,M.D.length/M.t))}</div>`:''}`;
+const edStats=(M,O,who)=>`<div class="grid kpi3">${st19('Pending',M.t?M.pend:M.open.length)}${st19('From earlier',O.n)}${st19(who,M.open.length)}</div>`;
+mgrCard=function(ed){ const o=edOff[ed.id]||0, ym=ymShift(o), M=edMonth(ed,ym), O=edOwed(ed,ym), P=M.t?M.pend:0; return `<div class="card"><div class="cd-t"><div><b>${esc(ed.name)}</b><span>${monName(ym)}</span></div><div><button class="ghost" data-act="nav" data-rm2="-1" data-re="${ed.id}" aria-label="Previous month">‹</button><button class="ghost" data-rm2="1" data-re="${ed.id}" aria-label="Next month" ${o>=0?'disabled':''}>›</button></div></div>${edBig(M)}<div class="grid kpi3">${st19(o?'Not delivered':'Pending',M.t?P:o?0:M.open.length)}${st19('From earlier',O.n)}${st19('With him now',M.open.length)}</div>${owedBox('w'+ed.id,O)}${edAdd(ed,true)}${M.open.length?`<h3 class="rx-h">With ${esc(ed.name)} now</h3>${rxFold('o'+ed.id,ed,M.open,true)}`:''}${M.D.length?`<h3 class="rx-h">Delivered in ${monOf(ym)}</h3>${rxFold('d'+ed.id,ed,M.D,true)}`:''}</div>`; };
+edTop=function(ed){ const M=edMonth(ed,ymNow()), O=edOwed(ed,ymNow()); return `<div class="card dtoday">${ek(monName(ymNow()))}${edBig(M)}${edStats(M,O,'With you')}${owedBox('we',O)}</div>`; };
+const _rx36=rxRow; rxRow=function(ed,x){ return _rx36(ed,x,true); }; // editors can set the date too, so late entries land in the right month
+const _tm36=dTeamCard; dTeamCard=function(){ let h=_tm36(); EDITORS.forEach(e=>{ const M=edMonth(e,ymNow()), O=edOwed(e,ymNow()), n=(M.t?M.pend:M.open.length); const i=h.indexOf(`<b>${esc(e.name)}</b>`); if(i<0) return; h=h.slice(0,i)+h.slice(i).replace(/<em class="">[^<]*<\/em>/,`<em class="">${n?n+' pending':M.D.length?'all delivered':''}${O.n?`<small>+ ${O.n} earlier</small>`:''}</em>`); }); return h; };
+
+// ---- settings: a draft first. Nothing is saved, and nothing reaches the change history, until it is confirmed
+let sDraft={};
+const sNow=()=>({t1:edTarget(EDITORS[0])||'',t2:edTarget(EDITORS[1])||'',sin:shiftCfg().in,sout:shiftCfg().out});
+const sVal=k=>k in sDraft?sDraft[k]:sNow()[k], sKeys=g=>g==='t'?['t1','t2']:['sin','sout'], sDirty=g=>sKeys(g).filter(k=>k in sDraft&&String(sDraft[k])!==String(sNow()[k]));
+const sBar=g=>`<div class="s-bar" data-sb="${g}" ${sDirty(g).length?'':'hidden'}><span>Not saved yet</span><button class="ghost" data-sc="${g}">Cancel</button><button class="pill" data-ss="${g}">Save</button></div>`;
+dutiesCard=function(){ const f=(k,n)=>`<label><span>${n} per month</span><input type="number" min="0" max="999" inputmode="numeric" data-sd="${k}" data-g="t" value="${sVal(k)}" placeholder="No target"></label>`; return `<div class="card"><h1>Editor targets</h1><p class="muted fl-hint">Leave empty for no target. A new target never changes earlier months.</p><div class="rx-q">${f('t1','Masood')}${f('t2','Daud')}</div>${sBar('t')}</div>`; };
+shiftCard=function(){ const f=(k,n)=>`<label><span>${n}</span><input type="time" data-sd="${k}" data-g="s" value="${sVal(k)}"></label>`; return `<div class="card"><h1>${POSTER_NAME}'s shift</h1><p class="muted fl-hint">She is reminded if she hasn't signed in 15 minutes after the start, or is still signed in 30 minutes after the end. New times never change earlier days.</p><div class="rx-q">${f('sin','Sign in by')}${f('sout','Sign out by')}</div>${sBar('s')}</div>`; };
+document.addEventListener('input',e=>{ const t=e.target; if(!t.matches('[data-sd]')) return; sDraft[t.dataset.sd]=t.value; const b=document.querySelector(`[data-sb="${t.dataset.g}"]`); if(b) b.hidden=!sDirty(t.dataset.g).length; });
+function askPick(title,body,opts){ const o=document.createElement('div'); o.className='lg-ov'; o.innerHTML=`<div class="lg-card mvpop" role="alertdialog" aria-modal="true" aria-label="${esc(title)}"><h2 class="fl-pt">${esc(title)}</h2><div class="s-ch">${body}</div>${opts.map((x,i)=>`<button class="${i?'ghost s-alt':'login-btn lg-go'}" data-pick="${i}">${esc(x[0])}</button>`).join('')}<button class="lg-guest" data-n>Cancel, keep it as it was</button></div>`; document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
+  const close=()=>{ o.classList.remove('on'); setTimeout(()=>o.remove(),260); }; o.onclick=e=>{ const b=e.target.closest('[data-pick]'); if(b){ close(); opts[+b.dataset.pick][1](); } else if(e.target.closest('[data-n]')){ close(); opts.no&&opts.no(); } else if(e.target===o) close(); }; o.onkeydown=e=>{ if(e.key==='Escape') close(); }; o.querySelector('[data-pick]').focus(); }
+const sClear=g=>{ sKeys(g).forEach(k=>delete sDraft[k]); rerenderKeep(); };
+document.addEventListener('click',e=>{ let b; if(!adminMode) return; if(b=e.target.closest('[data-sc]')){ sClear(b.dataset.sc); return; } if(!(b=e.target.closest('[data-ss]'))) return; const g=b.dataset.ss, K=sDirty(g), N=sNow(); if(!K.length) return;
+  if(g==='t'){ const V={}; for(const k of K){ const r=String(sDraft[k]).trim(), v=r===''?0:Math.round(+r); if(!(v>=0&&v<=999)){ toast('Check the number','Use 0 to 999, or leave it empty.'); return; } V[k]=v; } const nm={t1:EDITORS[0],t2:EDITORS[1]}, tx=v=>+v?v+' a month':'no target';
+    const save1=ym=>()=>{ track(K.map(k=>`${nm[k].name} target ${tx(N[k])} → ${tx(V[k])}`).join(', ')+`, from ${monName(ym)}`,{s:'cfg'},()=>{ const c=cfgW(), H=c.tgt=c.tgt||{}; K.forEach(k=>{ const T=H[nm[k].id]=H[nm[k].id]||{}; Object.keys(T).forEach(x=>{ if(x>ym) delete T[x]; }); T[ym]=V[k]; }); }); sClear('t'); };
+    const o=[[`Yes, from ${monOf(ymNow())} (this month)`,save1(ymNow())],[`Yes, from ${monOf(ymShift(1))} (next month)`,save1(ymShift(1))]]; o.no=()=>sClear('t');
+    askPick('Change the target?',K.map(k=>`<p><b>${nm[k].name}</b> ${tx(N[k])} → ${tx(V[k])}</p>`).join('')+'<p>Earlier months keep their old target.</p>',o); return; }
+  const a=sVal('sin'), z=sVal('sout'); if(!a||!z||a>=z){ toast('Check the times','Sign out must be later than sign in.'); return; } const tk=todayKey(), o=[['Yes, from today',()=>{ track(`Shift ${fmt12(N.sin)} – ${fmt12(N.sout)} → ${fmt12(a)} – ${fmt12(z)}`,{s:'cfg'},()=>{ const c=cfgW(); c.shv={...(c.shv||{}),[tk]:{in:a,out:z}}; }); sClear('s'); }]]; o.no=()=>sClear('s');
+  askPick('Change the shift?',`<p><b>${POSTER_NAME}</b> ${fmt12(N.sin)} – ${fmt12(N.sout)} → ${fmt12(a)} – ${fmt12(z)}</p><p>Earlier days keep the old times.</p>`,o); });
+
+// ===== v37: only the editor marks a reel delivered, always with its topic. His month report is his to send =====
+const ownReel=id=>!!me&&me.role===id;
+rxRow=function(ed,x,mgr){ const s=x.s, own=ownReel(ed.id), id=`data-re="${ed.id}" data-k="${x.k}" data-i="${x.i}"`, tp=(s.title||'').trim();
+  if(!own&&s.done) return `<div class="fl-r sm"><div><b>${tp?esc(tp):'No topic written'}</b></div><em><s>${dayTxt(s.done)}</s></em></div>`;
+  return `<div class="er rx-r ${s.done?'done':own?'':'gv'}"><div class="er-t"><input type="text" class="rx-t" maxlength="140" ${id} value="${esc(s.title||'')}" placeholder="Topic" aria-label="Topic"><span>${s.done?`<label class="rx-dt">Delivered <input type="date" class="rx-dd" ${id} value="${dayOfTs(s.done)}" max="${todayKey()}" aria-label="Delivered on"></label>`:'Given '+dayTxt(s.recv)}</span></div>${own?`<button class="${s.done?'ghost':'pill'}" data-rx="${s.done?'undo':'done'}" ${id}>${s.done?'Undo':'Mark delivered'}</button>`:''}<button class="fl-x" data-rx="del" ${id} aria-label="Remove this reel">&times;</button></div>`; };
+const _ea37=edAdd, _ow37=owedBox;
+mgrCard=(f=>function(ed){ return f(ed).replace(/<button class="ghost" data-ra="done"[^>]*>[^<]*<\/button>/,'').replace(/Delivered but not entered\?[^<]*/,`Delivered but not entered? ${esc(ed.name)} can add it from his login with the right date.`); })(mgrCard);
+
+// the topic is asked at the moment of delivery
+function doneAsk(title,topic,cb){ const o=document.createElement('div'); o.className='lg-ov'; o.innerHTML=`<div class="lg-card mvpop dn-a" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2 class="fl-pt">${esc(title)}</h2><label><span>Topic of the reel</span><input type="text" class="lg-in" id="dnT" maxlength="140" value="${esc(topic)}" placeholder="For example: PCOS breakfast" autocomplete="off"></label><label><span>Delivered on</span><input type="date" class="lg-in" id="dnD" value="${todayKey()}" max="${todayKey()}"></label><div class="lg-err" id="dnE" role="alert"></div><button class="login-btn lg-go" data-y>Save as delivered</button><button class="lg-guest" data-n>Cancel</button></div>`; document.body.appendChild(o); requestAnimationFrame(()=>o.classList.add('on'));
+  const T=o.querySelector('#dnT'), D=o.querySelector('#dnD'), err=(x,el)=>{ o.querySelector('#dnE').textContent=x; el.focus(); }, close=()=>{ o.classList.remove('on'); setTimeout(()=>o.remove(),260); };
+  const go=()=>{ const v=T.value.trim(); if(!v) return err('Write the topic first',T); if(!D.value||D.value>todayKey()) return err('Choose today or an earlier date',D); close(); cb(v,D.value===todayKey()?Date.now():tsAt(D.value,'12:00')); };
+  o.querySelector('[data-y]').onclick=go; o.querySelector('[data-n]').onclick=close; o.onclick=e=>{ if(e.target===o) close(); }; o.onkeydown=e=>{ if(e.key==='Escape') close(); if(e.key==='Enter'&&e.target===T) go(); }; T.focus(); }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-rx="done"],[data-rx="undo"],[data-ra="done"]'); if(!b) return; const id=b.dataset.re; if(b.dataset.rx==='undo'&&ownReel(id)) return; e.stopImmediatePropagation(); if(!ownReel(id)) return;
+  if(b.dataset.ra){ doneAsk('Add a delivered reel','',(v,t)=>{ const P=data.pipe[id]=data.pipe[id]||{}, k=todayKey(), a=P[k]=P[k]||[], n={recv:t,title:v,status:'',done:t}, j=a.findIndex(s=>!s||!s.recv); if(j<0) a.push(n); else a[j]=n; save(); rerenderKeep(); toast('Delivered',v); }); return; }
+  const {k,i}=b.dataset; doneAsk('Reel delivered?',(reelOf(b)||{}).title||'',(v,t)=>{ const s=((data.pipe[id]||{})[k]||[])[+i]; if(!s||!s.recv) return; s.title=v; s.done=t; if(s.recv>t) s.recv=t; save(); rerenderKeep(); toast('Delivered',v); }); },true);
+document.addEventListener('change',e=>{ const t=e.target; if(t.matches('.rx-dd')&&!ownReel(t.dataset.re)){ e.stopImmediatePropagation(); return; } if(t.matches('.rx-t')&&!t.value.trim()){ const s=reelOf(t); if(s&&s.done&&s.title){ e.stopImmediatePropagation(); t.value=s.title; toast('Topic kept','A delivered reel needs its topic.'); } } },true);
+
+// the editor's month report
+let erOff=0; const edDoneAsc=M=>M.D.slice().sort((a,b)=>a.s.done-b.s.done), topicOf=s=>(s.title||'').trim()||'No topic written';
+function edRepText(ed,ym){ const M=edMonth(ed,ym), O=edOwed(ed,ym), T=[`*${ed.name}: ${monName(ym)}*`,`Reels delivered: ${M.D.length}${M.t?' of '+M.t:''}`]; if(M.t) T.push('Pending: '+M.pend); if(O.n) T.push('Pending from earlier months: '+O.n); if(M.D.length) T.push('',...edDoneAsc(M).map((x,i)=>`${i+1}. ${topicOf(x.s)}, ${dayTxt(x.s.done)}`)); return T.join('\n'); }
+const edTable=M=>`<div class="er-l">${edDoneAsc(M).map((x,i)=>`<div class="fl-r sm"><i>${i+1}</i><div><b>${esc(topicOf(x.s))}</b></div><em><s>${dayTxt(x.s.done)}</s></em></div>`).join('')}</div>`;
+function edReport(ed){ const ym=ymShift(erOff), M=edMonth(ed,ym), O=edOwed(ed,ym); return `<div class="rx"><div class="rx-b"><div class="rx-n"><button class="ghost" data-eo="-1" aria-label="Previous month">‹</button><div><b>${monName(ym)}</b><span>${erOff===0?'This month':erOff===-1?'Last month':''}</span></div><button class="ghost" data-eo="1" aria-label="Next month" ${erOff>=0?'disabled':''}>›</button></div></div><div class="rx-a"><button class="pill" data-er="wa">Send on WhatsApp</button><button class="ghost" data-er="pdf">PDF</button><button class="ghost" data-er="csv">Excel</button><button class="ghost" data-er="copy">Copy text</button></div></div>
+  <div class="card">${ek('Month report')}${edBig(M)}<div class="grid kpi3">${st19('Delivered',M.D.length)}${st19('Pending',M.t?M.pend:'—')}${st19('From earlier',O.n)}</div></div><div class="card">${ek('Reels and topics',String(M.D.length))}${M.D.length?edTable(M):'<p class="muted" style="margin:0">No reels delivered in this month.</p>'}</div>`; }
+renderSheet=(f=>function(){ const ed=me&&EDITORS.find(e=>e.id===me.role); if(!ed) return f(); document.getElementById('app').innerHTML=`<div class="seg" id="edP" style="width:100%">${[['now','Reels'],['hist','Report']].map(([k,l])=>`<button data-ep="${k}" class="${edPane===k?'active':''}" style="flex:1">${l}</button>`).join('')}</div><div>${edPane==='now'?edLists(ed):edReport(ed)}</div>`; })(renderSheet);
+edTop=(f=>function(ed){ return f(ed).replace(/<\/div>$/,`<button class="pill dt-go" data-er="open">${monOf(ymNow())} report →</button></div>`); })(edTop);
+function edPdf(ed,ym){ const M=edMonth(ed,ym), O=edOwed(ed,ym), old=document.getElementById('reportOv'); if(old) old.remove(); const o=document.createElement('div'); o.id='reportOv'; o.className='crep'; const w=(l,b,e,big)=>`<div class="cr-w ${big?'big':''}"><span>${l}</span><b>${b}</b>${e?`<em>${e}</em>`:''}</div>`;
+  o.innerHTML=`<div class="rep"><div class="no-print" style="display:flex;gap:8px;margin-bottom:18px"><button class="pill" id="repPrint">Save as PDF</button><button class="ghost" id="repClose">Close</button></div><div class="cr-head"><div class="cr-logo">dot<span>.</span></div><h1>${esc(ed.name)} · Editor report</h1><p>${monName(ym)} · Team Editora</p></div><div class="cr-wins">${w('Reels delivered',M.D.length,M.t?'of '+M.t:'',1)}${M.t?w('Pending',M.pend):''}${O.n?w('From earlier months',O.n):''}</div>${M.D.length?`<div class="card">${ek('Reels and topics')}${edTable(M)}</div>`:''}</div>`;
+  document.body.appendChild(o); o.querySelector('#repPrint').onclick=()=>{ const t=document.title; document.title=`${ed.name} report ${ym}`; window.print(); document.title=t; }; o.querySelector('#repClose').onclick=()=>o.remove(); }
+function edCsv(ed,ym){ const q=c=>{ c=String(c==null?'':c); if(/^[=+\-@]/.test(c)) c="'"+c; return '"'+c.replace(/"/g,'""')+'"'; }, M=edMonth(ed,ym), R=[['No.','Topic','Delivered on','Editor'],...edDoneAsc(M).map((x,i)=>[i+1,topicOf(x.s),dayOfTs(x.s.done),ed.name]),[],['Total delivered',M.D.length],...(M.t?[['Target',M.t],['Pending',M.pend]]:[])];
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+R.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})); a.download=`${ed.name}-report-${ym}.csv`; document.body.appendChild(a); a.click(); a.remove(); }
+document.addEventListener('click',e=>{ const ed=me&&EDITORS.find(x=>x.id===me.role), b=e.target.closest('[data-er],[data-eo]'); if(!ed||!b) return; if(b.dataset.eo){ erOff=Math.min(0,erOff+ +b.dataset.eo); rerenderKeep(); return; } const w=b.dataset.er, ym=ymShift(erOff);
+  if(w==='open'){ erOff=0; edPane='hist'; activeTab='sheet'; render(); scrollTo({top:0}); } else if(w==='wa') window.open('https://wa.me/?text='+encodeURIComponent(edRepText(ed,ym)),'_blank','noopener'); else if(w==='copy') copyText(edRepText(ed,ym)); else if(w==='pdf') edPdf(ed,ym); else edCsv(ed,ym); });
 
 load(); cloudInit(); applyTheme();
 loadSession();
